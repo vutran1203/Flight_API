@@ -56,6 +56,12 @@ namespace FlightAPI.Services
             var existingEmail = await _userManager.FindByEmailAsync(dto.Email);
             if (existingEmail != null) throw new Exception("Email đã tồn tại");
 
+            var existingPhoneUser = await _context.Users.FirstOrDefaultAsync(u => u.PhoneNumber == dto.Phone);
+            if (existingPhoneUser != null)
+            {
+                throw new Exception("Số điện thoại đã tồn tại.");
+            }
+
             // Tìm Role "User"
             var userRole = await _context.Roles.FirstOrDefaultAsync(r => r.Name == "User");
             if (userRole == null) throw new Exception("Hệ thống chưa có Role 'User'. Vui lòng seed data.");
@@ -65,6 +71,7 @@ namespace FlightAPI.Services
                 UserName = dto.Username,
                 Email = dto.Email,
                 FullName = dto.FullName,
+                PhoneNumber = dto.Phone,
                 CreatedAt = DateTime.UtcNow,
                 RoleId = userRole.Id,
                 // === KHÓA ===

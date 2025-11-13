@@ -1715,6 +1715,7 @@
           "email",
           "fullName",
           "password",
+          "phone",
           "username"
         ],
         "type": "object",
@@ -1731,6 +1732,12 @@
           "fullName": {
             "minLength": 1,
             "type": "string"
+          },
+          "phone": {
+            "maxLength": 10,
+            "minLength": 10,
+            "type": "string",
+            "format": "tel"
           },
           "password": {
             "minLength": 1,

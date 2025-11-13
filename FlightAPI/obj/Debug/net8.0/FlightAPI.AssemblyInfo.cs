@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FlightAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca87a8bb457391ef3c84c652d9e937ae6114ca58")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+62abc725b16d66f4ee56fb6d1db99df28c98b23e")]
 [assembly: System.Reflection.AssemblyProductAttribute("FlightAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FlightAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

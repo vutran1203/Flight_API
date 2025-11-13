@@ -4,6 +4,7 @@ using AutoMapper;
 using FlightAPI.Data.Entities;
 using FlightAPI.Data.Models;
 using FlightAPI.Models;
+using FlightAPI.Services.Dtos.User;
 
 namespace FlightAPI.Services
 {
@@ -56,6 +57,17 @@ namespace FlightAPI.Services
                 // Ánh xạ Khóa chính (nếu tên khác nhau)
                 .ForMember(dest => dest.FlightInstanceId,
                            opt => opt.MapFrom(src => src.FlightInstanceId));
+
+            CreateMap<Account, UserDetailDto>()
+        // Ánh xạ Phone
+        .ForMember(dest => dest.Phone,
+                   opt => opt.MapFrom(src => src.PhoneNumber))
+        // Ánh xạ trạng thái Khóa
+        .ForMember(dest => dest.IsLocked,
+                   opt => opt.MapFrom(src => src.IsLocked ?? false)) // Xử lý bool?
+                                                                     // Ánh xạ Email Verified
+        .ForMember(dest => dest.IsEmailConfirmed,
+                   opt => opt.MapFrom(src => src.EmailConfirmed));
         }
     }
 }

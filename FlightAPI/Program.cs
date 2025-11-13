@@ -10,6 +10,9 @@ using Microsoft.OpenApi.Models;
 using CloudinaryDotNet;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.WebHost.UseUrls("https://0.0.0.0:7197");
+
 var configuration = builder.Configuration; // Lấy config
 
 // Lấy chuỗi kết nối
